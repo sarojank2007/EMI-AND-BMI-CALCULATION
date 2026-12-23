@@ -1,20 +1,68 @@
 pipeline {
     agent any
+
     stages {
-        stage('Checkout') {
-            steps { checkout scm }
+
+        stage('GitHub Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git'
+            }
         }
+
+        stage('Check Project Files') {
+            steps {
+                sh 'ls -la'
+            }
+        }
+
         stage('Build Docker Image') {
-            steps { sh 'docker build -t emi-bmi-calculator:latest .' }
+            steps {
+                sh '''
+                docker build -t emi-bmi-calculator:latest .
+                '''
+            }
         }
-        stage('Deploy Container') {
+
+        stage('Stop Existing Container') {
             steps {
                 sh '''
                 docker stop emi-bmi-calculator || true
                 docker rm emi-bmi-calculator || true
-                docker run -d --name emi-bmi-calculator --restart unless-stopped -p 8000:8000 emi-bmi-calculator:latest
                 '''
             }
+        }
+
+        stage('Deploy Application') {
+            steps {
+                sh '''
+                docker run -d \
+                --name emi-bmi-calculator \
+                --restart unless-stopped \
+                -p 8081:8081 \
+                emi-bmi-calculator:latest
+                '''
+            }
+        }
+
+        stage('Verify Deployment') {
+            steps {
+                sh '''
+                docker ps
+                sleep 5
+                curl -f http://localhost:8081/health
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'EMI/BMI Calculator deployed successfully!'
+        }
+
+        failure {
+            echo 'Deployment failed. Check Jenkins console output.'
         }
     }
 }
