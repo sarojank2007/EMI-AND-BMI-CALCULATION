@@ -1,837 +1,374 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EMI &amp; BMI Calculator</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%232563eb'/%3E%3Crect x='9' y='9' width='18' height='5' rx='2' fill='%23ffffff'/%3E%3Ccircle cx='12' cy='19' r='2' fill='%23ffffff'/%3E%3Ccircle cx='18' cy='19' r='2' fill='%23ffffff'/%3E%3Ccircle cx='24' cy='19' r='2' fill='%23ffffff'/%3E%3Ccircle cx='12' cy='25' r='2' fill='%23ffffff'/%3E%3Crect x='16' y='23' width='10' height='4' rx='2' fill='%2393c5fd'/%3E%3C/svg%3E">
-  <style>
-    :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --surface-muted: #f8fafc;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent: #6366f1;
-      --good-bg: #ecfdf5;
-      --good-fg: #047857;
-      --info-bg: #eff6ff;
-      --info-fg: #1d4ed8;
-      --warn-bg: #fffbeb;
-      --warn-fg: #b45309;
-      --alert-bg: #fef2f2;
-      --alert-fg: #b91c1c;
-    }
+\<!DOCTYPE html>
 
-    * { box-sizing: border-box; }
+\<html lang="en">
+\<head>
+&#x20;   \<meta charset="UTF-8">
+&#x20;   \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+&#x20;   \<title>Smart Calculator\</title>
+
+```
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top center, #e8f0fe 0%, var(--bg) 52%);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 28px 16px 40px;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #eaf2ff, #d8e8ff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 25px;
     }
 
-    .shell {
-      width: 100%;
-      max-width: 500px;
+    .container {
+        width: 100%;
+        max-width: 550px;
+        background: white;
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.12);
     }
 
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 20px;
+    h1 {
+        text-align: center;
+        color: #173b70;
+        margin-bottom: 8px;
     }
 
-    .logo {
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0;
-      border-radius: 10px;
-      box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.45);
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.1);
+    .subtitle {
+        text-align: center;
+        color: #718096;
+        margin-bottom: 25px;
     }
 
     .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      padding: 5px;
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      margin-bottom: 20px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 25px;
     }
 
-    .tab-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 0;
-      border-radius: 9px;
-      padding: 10px 12px;
-      font: inherit;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: transparent;
-      cursor: pointer;
-      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    .tab {
+        border: none;
+        padding: 12px 5px;
+        border-radius: 9px;
+        background: #edf2f8;
+        color: #31527d;
+        font-weight: bold;
+        cursor: pointer;
     }
 
-    .tab-btn:hover { color: var(--text); }
-
-    .card[data-active="emi"] #tab-emi,
-    .card[data-active="bmi"] #tab-bmi {
-      background: var(--surface);
-      color: var(--primary);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    .tab.active {
+        background: #2463c5;
+        color: white;
     }
 
-    .card[data-active="emi"] #panel-bmi,
-    .card[data-active="bmi"] #panel-emi {
-      display: none;
+    .panel {
+        display: none;
     }
 
-    .tab-btn:focus-visible,
-    .btn:focus-visible,
-    .field-input:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
+    .panel.active {
+        display: block;
     }
 
-    .panel[hidden] { display: none; }
-
-    .error {
-      margin-bottom: 16px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid #fecaca;
-      background: var(--alert-bg);
-      color: var(--alert-fg);
-      font-size: 0.9rem;
-      font-weight: 500;
+    h2 {
+        color: #173b70;
+        margin-bottom: 20px;
+        font-size: 21px;
     }
 
-    .field { margin-bottom: 14px; }
-
-    .field label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: #334155;
+    label {
+        display: block;
+        margin: 14px 0 7px;
+        color: #34445c;
+        font-weight: bold;
     }
 
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
+    input {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #ccd6e4;
+        border-radius: 8px;
+        font-size: 16px;
+        outline: none;
     }
 
-    .field-input {
-      width: 100%;
-      padding: 11px 64px 11px 13px;
-      border: 1px solid #cbd5e1;
-      border-radius: 11px;
-      background: var(--surface);
-      color: var(--text);
-      font: inherit;
-      font-size: 1rem;
-      font-variant-numeric: tabular-nums;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    input:focus {
+        border-color: #2463c5;
     }
 
-    .field-input:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    .calculate-btn {
+        width: 100%;
+        padding: 14px;
+        margin-top: 20px;
+        border: none;
+        border-radius: 8px;
+        background: #2463c5;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
     }
 
-    .unit {
-      position: absolute;
-      right: 12px;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .btn {
-      border: 0;
-      border-radius: 11px;
-      padding: 12px 18px;
-      font: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
-    }
-
-    .btn:active { transform: translateY(1px); }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover { background: var(--primary-hover); }
-
-    .btn-ghost {
-      background: var(--surface-muted);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    .btn-ghost:hover {
-      color: var(--text);
-      border-color: #cbd5e1;
+    .calculate-btn:hover {
+        background: #174b9b;
     }
 
     .result {
-      margin-top: 20px;
-      padding: 18px;
-      border-radius: 14px;
-      border: 1px solid #dbeafe;
-      background: var(--surface-muted);
+        margin-top: 18px;
+        padding: 15px;
+        border-radius: 8px;
+        background: #edf7ff;
+        color: #174b9b;
+        line-height: 1.7;
     }
 
-    .hero-metric {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+    .error {
+        color: #c62828;
+        margin-top: 12px;
     }
 
-    .metric-label {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
+    /* Normal calculator */
+
+    .display {
+        width: 100%;
+        height: 65px;
+        text-align: right;
+        font-size: 28px;
+        margin-bottom: 15px;
+        background: #f5f8fc;
+        color: #173b70;
     }
 
-    .metric-value {
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 14px;
+    .calc-btn {
+        height: 58px;
+        border: none;
+        border-radius: 9px;
+        background: #edf2f8;
+        color: #173b70;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
     }
 
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
+    .calc-btn:hover {
+        background: #dce8f8;
     }
 
-    .stat-box span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 3px;
+    .operator {
+        background: #dceaff;
+        color: #1754a0;
     }
 
-    .stat-box strong {
-      font-size: 0.875rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-      overflow-wrap: anywhere;
+    .equal {
+        background: #2463c5;
+        color: white;
     }
 
-    .split-bar {
-      display: flex;
-      height: 10px;
-      margin-top: 14px;
-      border-radius: 999px;
-      overflow: hidden;
-      background: #e2e8f0;
+    .clear {
+        background: #ffe5e5;
+        color: #c62828;
     }
 
-    .split-principal { background: var(--primary); width: 0; }
-    .split-interest { background: var(--accent); width: 0; }
-
-    .legend {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 8px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
+    footer {
+        text-align: center;
+        color: #8290a3;
+        margin-top: 25px;
+        font-size: 13px;
     }
 
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    @media(max-width: 480px) {
+        .container {
+            padding: 20px;
+        }
+
+        .tab {
+            font-size: 13px;
+        }
     }
+</style>
+```
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-    }
+\</head>
 
-    .dot-primary { background: var(--primary); }
-    .dot-accent { background: var(--accent); }
+\<body>
 
-    .badge {
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.8125rem;
-      font-weight: 700;
-    }
+\<div class="container">
 
-    .badge-info { background: var(--info-bg); color: var(--info-fg); }
-    .badge-good { background: var(--good-bg); color: var(--good-fg); }
-    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
-    .badge-alert { background: var(--alert-bg); color: var(--alert-fg); }
+```
+<h1>Smart Calculator</h1>
+<p class="subtitle">Normal Calculator | BMI | EMI</p>
 
-    .bmi-scale-wrap { margin-top: 16px; }
+<div class="tabs">
+    <button class="tab active" data-tab="normal">Normal</button>
+    <button class="tab" data-tab="bmi">BMI</button>
+    <button class="tab" data-tab="emi">EMI</button>
+</div>
 
-    .bmi-track {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      height: 10px;
-      border-radius: 999px;
-      overflow: visible;
-    }
+<!-- NORMAL CALCULATOR -->
 
-    .bmi-seg:first-child { border-radius: 999px 0 0 999px; background: #60a5fa; }
-    .bmi-seg:nth-child(2) { background: #34d399; }
-    .bmi-seg:nth-child(3) { background: #fbbf24; }
-    .bmi-seg:nth-child(4) { border-radius: 0 999px 999px 0; background: #f87171; }
+<section class="panel active" id="normal">
 
-    .bmi-marker {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--surface);
-      border: 3px solid var(--text);
-      transform: translate(-50%, -50%);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
-    }
+    <h2>Normal Calculator</h2>
 
-    .bmi-labels {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      margin-top: 8px;
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-align: center;
-    }
+    <input
+        type="text"
+        id="display"
+        class="display"
+        value="0"
+        readonly
+        aria-label="Calculator display"
+    >
 
-    @media (max-width: 480px) {
-      .card { padding: 18px; border-radius: 16px; }
-      .stats-grid { grid-template-columns: 1fr; }
-      .actions { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <div class="shell">
-    <header class="topbar">
-      <svg class="logo" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#2563eb" />
-            <stop offset="100%" stop-color="#4f46e5" />
-          </linearGradient>
-        </defs>
-        <rect width="36" height="36" rx="10" fill="url(#logoGrad)" />
-        <rect x="9" y="9" width="18" height="5" rx="2" fill="#ffffff" fill-opacity="0.95" />
-        <circle cx="12" cy="19" r="2" fill="#ffffff" />
-        <circle cx="18" cy="19" r="2" fill="#ffffff" />
-        <circle cx="24" cy="19" r="2" fill="#ffffff" />
-        <circle cx="12" cy="25" r="2" fill="#ffffff" />
-        <rect x="16" y="23" width="10" height="4" rx="2" fill="#93c5fd" />
-      </svg>
-      <h1 class="brand-title">EMI &amp; BMI Calculator</h1>
-    </header>
+    <div class="buttons">
 
-    <main class="card" id="calculator-card" data-active="emi">
-      <div class="tabs" role="tablist" aria-label="Calculator switcher">
-        <button
-          type="button"
-          class="tab-btn"
-          id="tab-emi"
-          role="tab"
-          aria-controls="panel-emi"
-          aria-selected="true"
-          data-tab="emi"
+        <button class="calc-btn clear" onclick="clearDisplay()">AC</button>
+        <button class="calc-btn operator" onclick="backspace()">DEL</button>
+        <button class="calc-btn operator" onclick="appendOperator('%')">%</button>
+        <button class="calc-btn operator" onclick="appendOperator('/')">÷</button>
+
+        <button class="calc-btn" onclick="appendNumber('7')">7</button>
+        <button class="calc-btn" onclick="appendNumber('8')">8</button>
+        <button class="calc-btn" onclick="appendNumber('9')">9</button>
+        <button class="calc-btn operator" onclick="appendOperator('*')">×</button>
+
+        <button class="calc-btn" onclick="appendNumber('4')">4</button>
+        <button class="calc-btn" onclick="appendNumber('5')">5</button>
+        <button class="calc-btn" onclick="appendNumber('6')">6</button>
+        <button class="calc-btn operator" onclick="appendOperator('-')">−</button>
+
+        <button class="calc-btn" onclick="appendNumber('1')">1</button>
+        <button class="calc-btn" onclick="appendNumber('2')">2</button>
+        <button class="calc-btn" onclick="appendNumber('3')">3</button>
+        <button class="calc-btn operator" onclick="appendOperator('+')">+</button>
+
+        <button class="calc-btn" onclick="appendNumber('0')">0</button>
+        <button class="calc-btn" onclick="appendDecimal()">.</button>
+        <button class="calc-btn equal" style="grid-column: span 2;"
+                onclick="calculateResult()">=</button>
+
+    </div>
+
+    <p class="error" id="normal-error"></p>
+
+</section>
+
+
+<!-- BMI CALCULATOR -->
+
+<section class="panel" id="bmi">
+
+    <h2>BMI Calculator</h2>
+
+    <form method="POST" action="/calculate-bmi">
+
+        <label for="height_cm">Height (cm)</label>
+        <input
+            type="number"
+            id="height_cm"
+            name="height_cm"
+            min="1"
+            step="any"
+            placeholder="Example: 170"
+            required
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect x="4" y="2" width="16" height="20" rx="3" />
-            <path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8" />
-          </svg>
-          Loan EMI
-        </button>
-        <button
-          type="button"
-          class="tab-btn"
-          id="tab-bmi"
-          role="tab"
-          aria-controls="panel-bmi"
-          aria-selected="false"
-          data-tab="bmi"
+
+        <label for="weight_kg">Weight (kg)</label>
+        <input
+            type="number"
+            id="weight_kg"
+            name="weight_kg"
+            min="1"
+            step="any"
+            placeholder="Example: 65"
+            required
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 21s-7-4.4-9-9a5.2 5.2 0 0 1 9-5 5.2 5.2 0 0 1 9 5c-2 4.6-9 9-9 9Z" />
-          </svg>
-          BMI
+
+        <button class="calculate-btn" type="submit">
+            Calculate BMI
         </button>
-      </div>
 
-      <section class="panel" id="panel-emi" role="tabpanel" aria-labelledby="tab-emi">
-        <div id="emi-error-slot"><!--EMI_ERROR--></div>
-        <form id="form-emi" method="post" action="/calculate-emi">
-          <div class="field">
-            <label for="principal">Loan Amount</label>
-            <div class="input-wrap">
-              <input class="field-input" id="principal" name="principal" type="number" inputmode="decimal" min="0.01" step="any" placeholder="500000" required>
-              <span class="unit">₹</span>
-            </div>
-          </div>
-          <div class="field">
-            <label for="annual_rate">Annual Interest Rate</label>
-            <div class="input-wrap">
-              <input class="field-input" id="annual_rate" name="annual_rate" type="number" inputmode="decimal" min="0" step="any" placeholder="8.5" required>
-              <span class="unit">%</span>
-            </div>
-          </div>
-          <div class="field">
-            <label for="months">Loan Tenure</label>
-            <div class="input-wrap">
-              <input class="field-input" id="months" name="months" type="number" inputmode="numeric" min="1" step="1" placeholder="60" required>
-              <span class="unit">months</span>
-            </div>
-          </div>
-          <div class="actions">
-            <button class="btn btn-primary" type="submit">Calculate EMI</button>
-            <button class="btn btn-ghost" type="button" data-reset="emi">Reset</button>
-          </div>
-        </form>
-        <div id="emi-result-slot"><!--EMI_RESULT--></div>
-      </section>
+    </form>
 
-      <section class="panel" id="panel-bmi" role="tabpanel" aria-labelledby="tab-bmi">
-        <div id="bmi-error-slot"><!--BMI_ERROR--></div>
-        <form id="form-bmi" method="post" action="/calculate-bmi">
-          <div class="field">
-            <label for="height_cm">Height</label>
-            <div class="input-wrap">
-              <input class="field-input" id="height_cm" name="height_cm" type="number" inputmode="decimal" min="0.1" step="any" placeholder="170" required>
-              <span class="unit">cm</span>
-            </div>
-          </div>
-          <div class="field">
-            <label for="weight_kg">Weight</label>
-            <div class="input-wrap">
-              <input class="field-input" id="weight_kg" name="weight_kg" type="number" inputmode="decimal" min="0.1" step="any" placeholder="65" required>
-              <span class="unit">kg</span>
-            </div>
-          </div>
-          <div class="actions">
-            <button class="btn btn-primary" type="submit">Calculate BMI</button>
-            <button class="btn btn-ghost" type="button" data-reset="bmi">Reset</button>
-          </div>
-        </form>
-        <div id="bmi-result-slot"><!--BMI_RESULT--></div>
-      </section>
-    </main>
-  </div>
+    <!--BMI_ERROR-->
 
-  <!--SERVER_STATE-->
-  <script>
-    (() => {
-      const STORAGE_KEY = "calc_drafts_v1";
-      const currencyFmt = new Intl.NumberFormat("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      });
+    <!--BMI_RESULT-->
 
-      const card = document.getElementById("calculator-card");
-      const tabButtons = document.querySelectorAll("[data-tab]");
-      const panels = {
-        emi: document.getElementById("panel-emi"),
-        bmi: document.getElementById("panel-bmi"),
-      };
-      const forms = {
-        emi: document.getElementById("form-emi"),
-        bmi: document.getElementById("form-bmi"),
-      };
-      const slots = {
-        emiError: document.getElementById("emi-error-slot"),
-        emiResult: document.getElementById("emi-result-slot"),
-        bmiError: document.getElementById("bmi-error-slot"),
-        bmiResult: document.getElementById("bmi-result-slot"),
-      };
+</section>
 
-      const applyDynamicSizes = (root) => {
-        root.querySelectorAll("[data-width]").forEach((el) => {
-          el.style.width = el.dataset.width + "%";
-        });
-        root.querySelectorAll("[data-left]").forEach((el) => {
-          el.style.left = el.dataset.left + "%";
-        });
-      };
 
-      const setActiveTab = (target) => {
-        const active = target === "bmi" ? "bmi" : "emi";
-        card.dataset.active = active;
-        tabButtons.forEach((btn) => {
-          btn.setAttribute("aria-selected", String(btn.dataset.tab === active));
-        });
-        Object.entries(panels).forEach(([key, panel]) => {
-          panel.hidden = key !== active;
-        });
-      };
+<!-- EMI CALCULATOR -->
 
-      const escapeHtml = (text) => {
-        const div = document.createElement("div");
-        div.textContent = text;
-        return div.innerHTML;
-      };
+<section class="panel" id="emi">
 
-      const renderError = (slot, message) => {
-        slot.innerHTML = message
-          ? '<div class="error" role="alert">' + escapeHtml(message) + "</div>"
-          : "";
-      };
+    <h2>Loan EMI Calculator</h2>
 
-      const renderEmiResult = (res) => {
-        if (!res) {
-          slots.emiResult.innerHTML = "";
-          return;
-        }
-        slots.emiResult.innerHTML =
-          '<div class="result" aria-live="polite">' +
-          '<div class="hero-metric">' +
-          '<span class="metric-label">Monthly EMI</span>' +
-          '<span class="metric-value">₹' + currencyFmt.format(res.emi) + "</span>" +
-          "</div>" +
-          '<div class="stats-grid">' +
-          '<div class="stat-box"><span>Principal</span><strong>₹' + currencyFmt.format(res.principal) + "</strong></div>" +
-          '<div class="stat-box"><span>Interest</span><strong>₹' + currencyFmt.format(res.total_interest) + "</strong></div>" +
-          '<div class="stat-box"><span>Total</span><strong>₹' + currencyFmt.format(res.total_payment) + "</strong></div>" +
-          "</div>" +
-          '<div class="split-bar" aria-hidden="true">' +
-          '<div class="split-principal" data-width="' + res.principal_pct + '"></div>' +
-          '<div class="split-interest" data-width="' + res.interest_pct + '"></div>' +
-          "</div>" +
-          '<div class="legend">' +
-          '<span class="legend-item"><i class="dot dot-primary"></i>Principal ' + res.principal_pct + "%</span>" +
-          '<span class="legend-item"><i class="dot dot-accent"></i>Interest ' + res.interest_pct + "%</span>" +
-          "</div>" +
-          "</div>";
-        applyDynamicSizes(slots.emiResult);
-      };
+    <form method="POST" action="/calculate-emi">
 
-      const renderBmiResult = (res) => {
-        if (!res) {
-          slots.bmiResult.innerHTML = "";
-          return;
-        }
-        slots.bmiResult.innerHTML =
-          '<div class="result" aria-live="polite">' +
-          '<div class="hero-metric">' +
-          '<div><div class="metric-label">BMI</div>' +
-          '<div class="metric-value">' + Number(res.bmi).toFixed(1) + "</div></div>" +
-          '<span class="badge badge-' + escapeHtml(res.tone) + '">' + escapeHtml(res.category) + "</span>" +
-          "</div>" +
-          '<div class="bmi-scale-wrap">' +
-          '<div class="bmi-track" aria-hidden="true">' +
-          '<span class="bmi-seg"></span><span class="bmi-seg"></span>' +
-          '<span class="bmi-seg"></span><span class="bmi-seg"></span>' +
-          '<span class="bmi-marker" data-left="' + res.marker_pct + '"></span>' +
-          "</div>" +
-          '<div class="bmi-labels">' +
-          "<span>&lt;18.5</span><span>18.5–24.9</span><span>25–29.9</span><span>30+</span>" +
-          "</div>" +
-          "</div>" +
-          "</div>";
-        applyDynamicSizes(slots.bmiResult);
-      };
+        <label for="principal">Loan Amount (₹)</label>
+        <input
+            type="number"
+            id="principal"
+            name="principal"
+            min="1"
+            step="any"
+            placeholder="Example: 500000"
+            required
+        >
 
-      const calculateEmiLocal = (formData) => {
-        const rawP = String(formData.get("principal") || "").trim();
-        const rawR = String(formData.get("annual_rate") || "").trim();
-        const rawM = String(formData.get("months") || "").trim();
-        const p = Number(rawP);
-        const r = Number(rawR);
-        const m = Number(rawM);
+        <label for="annual_rate">Annual Interest Rate (%)</label>
+        <input
+            type="number"
+            id="annual_rate"
+            name="annual_rate"
+            min="0"
+            step="any"
+            placeholder="Example: 8.5"
+            required
+        >
 
-        if (!rawP || !Number.isFinite(p)) {
-          return { error: "Enter a valid number for loan amount.", result: null };
-        }
-        if (!rawR || !Number.isFinite(r)) {
-          return { error: "Enter a valid number for annual interest rate.", result: null };
-        }
-        if (!/^[+-]?\d+$/.test(rawM) || !Number.isFinite(m)) {
-          return { error: "Enter a valid whole number for loan tenure.", result: null };
-        }
-        if (p <= 0 || r < 0 || m <= 0) {
-          return { error: "Enter a loan amount and tenure above zero, with non-negative interest.", result: null };
-        }
+        <label for="months">Loan Duration (Months)</label>
+        <input
+            type="number"
+            id="months"
+            name="months"
+            min="1"
+            step="1"
+            placeholder="Example: 60"
+            required
+        >
 
-        const monthlyRate = r / 12 / 100;
-        let emi;
-        if (monthlyRate === 0) {
-          emi = p / m;
-        } else {
-          const factor = Math.pow(1 + monthlyRate, m);
-          emi = factor === 1 ? p / m : (p * monthlyRate * factor) / (factor - 1);
-        }
-        const totalPayment = emi * m;
-        if (!Number.isFinite(emi) || !Number.isFinite(totalPayment)) {
-          return { error: "Entered values are too large to calculate.", result: null };
-        }
-        const totalInterest = Math.max(0, totalPayment - p);
-        const principalPct = totalPayment > 0 ? Number(((p / totalPayment) * 100).toFixed(1)) : 100;
-        const interestPct = Number(Math.max(0, 100 - principalPct).toFixed(1));
-        return {
-          error: null,
-          result: {
-            emi: Number(emi.toFixed(2)),
-            principal: Number(p.toFixed(2)),
-            total_payment: Number(totalPayment.toFixed(2)),
-            total_interest: Number(totalInterest.toFixed(2)),
-            principal_pct: principalPct,
-            interest_pct: interestPct,
-          },
-        };
-      };
+        <button class="calculate-btn" type="submit">
+            Calculate EMI
+        </button>
 
-      const calculateBmiLocal = (formData) => {
-        const rawH = String(formData.get("height_cm") || "").trim();
-        const rawW = String(formData.get("weight_kg") || "").trim();
-        const h = Number(rawH);
-        const w = Number(rawW);
+    </form>
 
-        if (!rawH || !Number.isFinite(h)) {
-          return { error: "Enter a valid number for height.", result: null };
-        }
-        if (!rawW || !Number.isFinite(w)) {
-          return { error: "Enter a valid number for weight.", result: null };
-        }
-        if (h <= 0 || w <= 0) {
-          return { error: "Height and weight must be greater than zero.", result: null };
-        }
+    <!--EMI_ERROR-->
 
-        const heightM = h / 100;
-        const bmi = w / (heightM * heightM);
-        if (!Number.isFinite(bmi)) {
-          return { error: "Entered values are too large to calculate.", result: null };
-        }
+    <!--EMI_RESULT-->
 
-        let category;
-        let tone;
-        if (bmi < 18.5) {
-          category = "Underweight";
-          tone = "info";
-        } else if (bmi < 25) {
-          category = "Healthy weight";
-          tone = "good";
-        } else if (bmi < 30) {
-          category = "Overweight";
-          tone = "warn";
-        } else {
-          category = "Obesity";
-          tone = "alert";
-        }
+</section>
 
-        let pct;
-        if (bmi < 18.5) {
-          pct = ((bmi - 10) / 8.5) * 25;
-        } else if (bmi < 25) {
-          pct = 25 + ((bmi - 18.5) / 6.5) * 25;
-        } else if (bmi < 30) {
-          pct = 50 + ((bmi - 25) / 5) * 25;
-        } else {
-          pct = 75 + ((bmi - 30) / 10) * 25;
-        }
-        const markerPct = Number(Math.min(97, Math.max(3, pct)).toFixed(1));
+<!--SERVER_STATE-->
 
-        return {
-          error: null,
-          result: {
-            bmi: Number(bmi.toFixed(1)),
-            category: category,
-            tone: tone,
-            marker_pct: markerPct,
-          },
-        };
-      };
+<footer>
+    Smart Calculator | Built with HTML, CSS, JavaScript and FastAPI
+</footer>
+```
 
-      const readDrafts = () => {
-        try {
-          return JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "{}");
-        } catch (_err) {
-          return {};
-        }
-      };
+\</div>
 
-      const saveDrafts = () => {
-        const data = {};
-        for (const [key, form] of Object.entries(forms)) {
-          data[key] = {};
-          form.querySelectorAll("input").forEach((input) => {
-            data[key][input.name] = input.value;
-          });
-        }
-        try {
-          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        } catch (_err) {}
-      };
+\<script>      // TAB SWITCHING      const tabs = document.querySelectorAll(".tab");     const panels = document.querySelectorAll(".panel");      function activateTab(tabName) {          tabs.forEach(tab => {             tab.classList.toggle(                 "active",                 tab.dataset.tab === tabName             );         });          panels.forEach(panel => {             panel.classList.toggle(                 "active",                 panel.id === tabName             );         });          localStorage.setItem("calculatorTab", tabName);     }      tabs.forEach(tab => {         tab.addEventListener("click", () => {             activateTab(tab.dataset.tab);         });     });      // Restore last selected tab, unless the server returned BMI/EMI.     const serverActive = document.querySelector("#calculator-card")?.dataset.active;     const savedTab = localStorage.getItem("calculatorTab");      if (serverActive === "bmi" || serverActive === "emi") {         activateTab(serverActive);     } else if (savedTab && ["normal", "bmi", "emi"].includes(savedTab)) {         activateTab(savedTab);     }       // NORMAL CALCULATOR      const display = document.getElementById("display");     let expression = "";      function updateDisplay() {         display.value = expression || "0";     }      function appendNumber(number) {          expression += number;         updateDisplay();      }      function appendOperator(operator) {          if (!expression && operator !== "-") {             return;         }          if (/[+\\-\*/%]$/.test(expression)) {             expression = expression.slice(0, -1);         }          expression += operator;         updateDisplay();      }      function appendDecimal() {          const currentNumber = expression.split(/[+\\-\*/%]/).pop();          if (!currentNumber.includes(".")) {             expression += ".";         }          updateDisplay();      }      function clearDisplay() {          expression = "";         document.getElementById("normal-error").textContent = "";         updateDisplay();      }      function backspace() {          expression = expression.slice(0, -1);         updateDisplay();      }      function calculateResult() {          const error = document.getElementById("normal-error");          error.textContent = "";          if (!expression || !/^[0-9+\\-\*/%.() ]+$/.test(expression)) {             error.textContent = "Please enter a valid calculation.";             return;         }          try {              const result = Function(                 '"use strict"; return (' + expression + ')'             )();              if (!Number.isFinite(result)) {                 throw new Error("Invalid calculation");             }              expression = String(Number(result.toFixed(10)));             updateDisplay();          } catch (e) {              error.textContent = "Invalid calculation. Please try again.";          }      }  \</script>
 
-      // Hydrate from server state if served after a standard POST
-      const stateEl = document.getElementById("server-state");
-      if (stateEl) {
-        try {
-          const state = JSON.parse(stateEl.textContent || "{}");
-          if (state.active) {
-            setActiveTab(state.active);
-          }
-          for (const [key, values] of [
-            ["emi", state.emi_values || {}],
-            ["bmi", state.bmi_values || {}],
-          ]) {
-            forms[key].querySelectorAll("input").forEach((input) => {
-              if (values[input.name] !== undefined && values[input.name] !== "") {
-                input.value = values[input.name];
-              }
-            });
-          }
-        } catch (_err) {}
-      }
-
-      applyDynamicSizes(document);
-      setActiveTab(card.dataset.active);
-
-      const drafts = readDrafts();
-      for (const [key, form] of Object.entries(forms)) {
-        const saved = drafts[key] || {};
-        form.querySelectorAll("input").forEach((input) => {
-          if (!input.value && saved[input.name]) {
-            input.value = saved[input.name];
-          }
-          input.addEventListener("input", saveDrafts);
-        });
-      }
-
-      const submitForm = async (key, event) => {
-        event.preventDefault();
-        saveDrafts();
-        const form = forms[key];
-        const formData = new FormData(form);
-
-        let payload = null;
-        if (window.location.protocol !== "file:") {
-          try {
-            const resp = await fetch(form.getAttribute("action"), {
-              method: "POST",
-              headers: { Accept: "application/json" },
-              body: new URLSearchParams(formData),
-            });
-            const contentType = resp.headers.get("content-type") || "";
-            if (resp.ok && contentType.includes("application/json")) {
-              payload = await resp.json();
-            }
-          } catch (_err) {}
-        }
-
-        if (!payload) {
-          payload = key === "emi" ? calculateEmiLocal(formData) : calculateBmiLocal(formData);
-        }
-
-        if (key === "emi") {
-          renderError(slots.emiError, payload.error);
-          renderEmiResult(payload.result);
-        } else {
-          renderError(slots.bmiError, payload.error);
-          renderBmiResult(payload.result);
-        }
-      };
-
-      forms.emi.addEventListener("submit", (event) => submitForm("emi", event));
-      forms.bmi.addEventListener("submit", (event) => submitForm("bmi", event));
-
-      tabButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          setActiveTab(btn.dataset.tab);
-        });
-      });
-
-      document.querySelectorAll("[data-reset]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.dataset.reset;
-          const form = forms[key];
-          form.querySelectorAll("input").forEach((input) => {
-            input.value = "";
-          });
-          if (key === "emi") {
-            renderError(slots.emiError, null);
-            renderEmiResult(null);
-          } else {
-            renderError(slots.bmiError, null);
-            renderBmiResult(null);
-          }
-          saveDrafts();
-          const firstInput = form.querySelector("input");
-          if (firstInput) {
-            firstInput.focus();
-          }
-        });
-      });
-    })();
-  </script>
-</body>
-</html>
+\</body> \</html>
