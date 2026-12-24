@@ -1,12 +1,11 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
 
-\<html lang="en">
-\<head>
-&#x20;   \<meta charset="UTF-8">
-&#x20;   \<meta name="viewport" content="width=device-width, initial-scale=1.0">
-&#x20;   \<title>Smart Calculator\</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Calculator\</title>
 
-```
 <style>
     * {
         margin: 0;
@@ -197,15 +196,10 @@
         }
     }
 </style>
-```
+</head>
+<body>
+<div class="container">
 
-\</head>
-
-\<body>
-
-\<div class="container">
-
-```
 <h1>Smart Calculator</h1>
 <p class="subtitle">Normal Calculator | BMI | EMI</p>
 
@@ -365,10 +359,8 @@
 <footer>
     Smart Calculator | Built with HTML, CSS, JavaScript and FastAPI
 </footer>
-```
 
-\</div>
+</div>
+<script>      // TAB SWITCHING      const tabs = document.querySelectorAll(".tab");     const panels = document.querySelectorAll(".panel");      function activateTab(tabName) {          tabs.forEach(tab => {             tab.classList.toggle(                 "active",                 tab.dataset.tab === tabName             );         });          panels.forEach(panel => {             panel.classList.toggle(                 "active",                 panel.id === tabName             );         });          localStorage.setItem("calculatorTab", tabName);     }      tabs.forEach(tab => {         tab.addEventListener("click", () => {             activateTab(tab.dataset.tab);         });     });      // Restore last selected tab, unless the server returned BMI/EMI.     const serverActive = document.querySelector("#calculator-card")?.dataset.active;     const savedTab = localStorage.getItem("calculatorTab");      if (serverActive === "bmi" || serverActive === "emi") {         activateTab(serverActive);     } else if (savedTab && ["normal", "bmi", "emi"].includes(savedTab)) {         activateTab(savedTab);     }       // NORMAL CALCULATOR      const display = document.getElementById("display");     let expression = "";      function updateDisplay() {         display.value = expression || "0";     }      function appendNumber(number) {          expression += number;         updateDisplay();      }      function appendOperator(operator) {          if (!expression && operator !== "-") {             return;         }          if (/[+\\-\*/%]$/.test(expression)) {             expression = expression.slice(0, -1);         }          expression += operator;         updateDisplay();      }      function appendDecimal() {          const currentNumber = expression.split(/[+\\-\*/%]/).pop();          if (!currentNumber.includes(".")) {             expression += ".";         }          updateDisplay();      }      function clearDisplay() {          expression = "";         document.getElementById("normal-error").textContent = "";         updateDisplay();      }      function backspace() {          expression = expression.slice(0, -1);         updateDisplay();      }      function calculateResult() {          const error = document.getElementById("normal-error");          error.textContent = "";          if (!expression || !/^[0-9+\\-\*/%.() ]+$/.test(expression)) {             error.textContent = "Please enter a valid calculation.";             return;         }          try {              const result = Function(                 '"use strict"; return (' + expression + ')'             )();              if (!Number.isFinite(result)) {                 throw new Error("Invalid calculation");             }              expression = String(Number(result.toFixed(10)));             updateDisplay();          } catch (e) {              error.textContent = "Invalid calculation. Please try again.";          }      }  </script>
 
-\<script>      // TAB SWITCHING      const tabs = document.querySelectorAll(".tab");     const panels = document.querySelectorAll(".panel");      function activateTab(tabName) {          tabs.forEach(tab => {             tab.classList.toggle(                 "active",                 tab.dataset.tab === tabName             );         });          panels.forEach(panel => {             panel.classList.toggle(                 "active",                 panel.id === tabName             );         });          localStorage.setItem("calculatorTab", tabName);     }      tabs.forEach(tab => {         tab.addEventListener("click", () => {             activateTab(tab.dataset.tab);         });     });      // Restore last selected tab, unless the server returned BMI/EMI.     const serverActive = document.querySelector("#calculator-card")?.dataset.active;     const savedTab = localStorage.getItem("calculatorTab");      if (serverActive === "bmi" || serverActive === "emi") {         activateTab(serverActive);     } else if (savedTab && ["normal", "bmi", "emi"].includes(savedTab)) {         activateTab(savedTab);     }       // NORMAL CALCULATOR      const display = document.getElementById("display");     let expression = "";      function updateDisplay() {         display.value = expression || "0";     }      function appendNumber(number) {          expression += number;         updateDisplay();      }      function appendOperator(operator) {          if (!expression && operator !== "-") {             return;         }          if (/[+\\-\*/%]$/.test(expression)) {             expression = expression.slice(0, -1);         }          expression += operator;         updateDisplay();      }      function appendDecimal() {          const currentNumber = expression.split(/[+\\-\*/%]/).pop();          if (!currentNumber.includes(".")) {             expression += ".";         }          updateDisplay();      }      function clearDisplay() {          expression = "";         document.getElementById("normal-error").textContent = "";         updateDisplay();      }      function backspace() {          expression = expression.slice(0, -1);         updateDisplay();      }      function calculateResult() {          const error = document.getElementById("normal-error");          error.textContent = "";          if (!expression || !/^[0-9+\\-\*/%.() ]+$/.test(expression)) {             error.textContent = "Please enter a valid calculation.";             return;         }          try {              const result = Function(                 '"use strict"; return (' + expression + ')'             )();              if (!Number.isFinite(result)) {                 throw new Error("Invalid calculation");             }              expression = String(Number(result.toFixed(10)));             updateDisplay();          } catch (e) {              error.textContent = "Invalid calculation. Please try again.";          }      }  \</script>
-
-\</body> \</html>
+</body> </html>
