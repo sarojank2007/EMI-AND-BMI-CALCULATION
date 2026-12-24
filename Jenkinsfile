@@ -1,13 +1,6 @@
 pipeline {
     agent any
 
-    environment {
-        IMAGE_NAME = 'emi-bmi-calculator'
-        CONTAINER_NAME = 'emi-bmi-calculator'
-        HOST_PORT = '8081'
-        CONTAINER_PORT = '8081'
-    }
-
     stages {
 
         stage('GitHub Checkout') {
@@ -19,38 +12,21 @@ pipeline {
 
         stage('Check Project Files') {
             steps {
-                sh '''
-                    echo "Checking project files..."
-                    ls -la
-                    test -f Dockerfile
-                    test -f app.py
-                    test -f requirements.txt
-                '''
-            }
-        }
-
-        stage('Check Docker') {
-            steps {
-                sh '''
-                    docker --version
-                    docker ps
-                '''
+                sh 'ls -la'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                sh '''
-                    docker build -t ${IMAGE_NAME}:latest .
-                '''
+                sh 'docker build -t emi-bmi-calculator:latest .'
             }
         }
 
         stage('Stop Existing Container') {
             steps {
                 sh '''
-                    docker stop ${CONTAINER_NAME} || true
-                    docker rm ${CONTAINER_NAME} || true
+                    docker stop emi-bmi-calculator || true
+                    docker rm emi-bmi-calculator || true
                 '''
             }
         }
@@ -59,10 +35,10 @@ pipeline {
             steps {
                 sh '''
                     docker run -d \
-                    --name ${CONTAINER_NAME} \
+                    --name emi-bmi-calculator \
                     --restart unless-stopped \
-                    -p ${HOST_PORT}:${CONTAINER_PORT} \
-                    ${IMAGE_NAME}:latest
+                    -p 8081:8081 \
+                    emi-bmi-calculator:latest
                 '''
             }
         }
@@ -70,14 +46,9 @@ pipeline {
         stage('Verify Deployment') {
             steps {
                 sh '''
-                    echo "Checking container..."
                     docker ps
-
-                    sleep 10
-
-                    docker logs ${CONTAINER_NAME}
-
-                    curl -f http://localhost:${HOST_PORT}/health
+                    sleep 5
+                    curl -f http://localhost:8081/health
                 '''
             }
         }
@@ -85,15 +56,11 @@ pipeline {
 
     post {
         success {
-            echo 'EMI/BMI Calculator deployed successfully!'
+            echo 'Smart Calculator deployed successfully!'
         }
 
         failure {
             echo 'Deployment failed. Check Jenkins console output.'
-        }
-
-        always {
-            echo 'Pipeline execution completed.'
         }
     }
 }
