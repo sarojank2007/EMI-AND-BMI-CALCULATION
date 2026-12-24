@@ -1,366 +1,206 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Calculator\</title>
+<title>Smart Calculator</title>
 
 <style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: Arial, sans-serif;
-    }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-    body {
-        min-height: 100vh;
-        background: linear-gradient(135deg, #eaf2ff, #d8e8ff);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 25px;
-    }
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eaf2ff, #d8e8ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
 
+.container {
+    width: 100%;
+    max-width: 550px;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+}
+
+h1 {
+    text-align: center;
+    color: #173b70;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #718096;
+    margin-bottom: 25px;
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.tab {
+    border: none;
+    padding: 12px 5px;
+    border-radius: 9px;
+    background: #edf2f8;
+    color: #31527d;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: #2463c5;
+    color: white;
+}
+
+.panel {
+    display: none;
+}
+
+.panel.active {
+    display: block;
+}
+
+h2 {
+    color: #173b70;
+    margin-bottom: 20px;
+    font-size: 21px;
+}
+
+label {
+    display: block;
+    margin: 14px 0 7px;
+    color: #34445c;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd6e4;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2463c5;
+}
+
+.calculate-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 8px;
+    background: #2463c5;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.calculate-btn:hover {
+    background: #174b9b;
+}
+
+.result {
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #edf7ff;
+    color: #174b9b;
+    line-height: 1.7;
+}
+
+.error {
+    color: #c62828;
+    margin-top: 12px;
+}
+
+.display {
+    width: 100%;
+    height: 65px;
+    text-align: right;
+    font-size: 28px;
+    margin-bottom: 15px;
+    background: #f5f8fc;
+    color: #173b70;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.calc-btn {
+    height: 58px;
+    border: none;
+    border-radius: 9px;
+    background: #edf2f8;
+    color: #173b70;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.calc-btn:hover {
+    background: #dce8f8;
+}
+
+.operator {
+    background: #dceaff;
+    color: #1754a0;
+}
+
+.equal {
+    background: #2463c5;
+    color: white;
+}
+
+.clear {
+    background: #ffe5e5;
+    color: #c62828;
+}
+
+footer {
+    text-align: center;
+    color: #8290a3;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+@media(max-width: 480px) {
     .container {
-        width: 100%;
-        max-width: 550px;
-        background: white;
-        padding: 30px;
-        border-radius: 18px;
-        box-shadow: 0 12px 35px rgba(0,0,0,0.12);
-    }
-
-    h1 {
-        text-align: center;
-        color: #173b70;
-        margin-bottom: 8px;
-    }
-
-    .subtitle {
-        text-align: center;
-        color: #718096;
-        margin-bottom: 25px;
-    }
-
-    .tabs {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-        margin-bottom: 25px;
+        padding: 20px;
     }
 
     .tab {
-        border: none;
-        padding: 12px 5px;
-        border-radius: 9px;
-        background: #edf2f8;
-        color: #31527d;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    .tab.active {
-        background: #2463c5;
-        color: white;
-    }
-
-    .panel {
-        display: none;
-    }
-
-    .panel.active {
-        display: block;
-    }
-
-    h2 {
-        color: #173b70;
-        margin-bottom: 20px;
-        font-size: 21px;
-    }
-
-    label {
-        display: block;
-        margin: 14px 0 7px;
-        color: #34445c;
-        font-weight: bold;
-    }
-
-    input {
-        width: 100%;
-        padding: 13px;
-        border: 1px solid #ccd6e4;
-        border-radius: 8px;
-        font-size: 16px;
-        outline: none;
-    }
-
-    input:focus {
-        border-color: #2463c5;
-    }
-
-    .calculate-btn {
-        width: 100%;
-        padding: 14px;
-        margin-top: 20px;
-        border: none;
-        border-radius: 8px;
-        background: #2463c5;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    .calculate-btn:hover {
-        background: #174b9b;
-    }
-
-    .result {
-        margin-top: 18px;
-        padding: 15px;
-        border-radius: 8px;
-        background: #edf7ff;
-        color: #174b9b;
-        line-height: 1.7;
-    }
-
-    .error {
-        color: #c62828;
-        margin-top: 12px;
-    }
-
-    /* Normal calculator */
-
-    .display {
-        width: 100%;
-        height: 65px;
-        text-align: right;
-        font-size: 28px;
-        margin-bottom: 15px;
-        background: #f5f8fc;
-        color: #173b70;
-    }
-
-    .buttons {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
-    }
-
-    .calc-btn {
-        height: 58px;
-        border: none;
-        border-radius: 9px;
-        background: #edf2f8;
-        color: #173b70;
-        font-size: 20px;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    .calc-btn:hover {
-        background: #dce8f8;
-    }
-
-    .operator {
-        background: #dceaff;
-        color: #1754a0;
-    }
-
-    .equal {
-        background: #2463c5;
-        color: white;
-    }
-
-    .clear {
-        background: #ffe5e5;
-        color: #c62828;
-    }
-
-    footer {
-        text-align: center;
-        color: #8290a3;
-        margin-top: 25px;
         font-size: 13px;
     }
-
-    @media(max-width: 480px) {
-        .container {
-            padding: 20px;
-        }
-
-        .tab {
-            font-size: 13px;
-        }
-    }
+}
 </style>
 </head>
+
 <body>
-<div class="container">
+
+<div class="container" id="calculator-card">
 
 <h1>Smart Calculator</h1>
 <p class="subtitle">Normal Calculator | BMI | EMI</p>
 
 <div class="tabs">
-    <button class="tab active" data-tab="normal">Normal</button>
-    <button class="tab" data-tab="bmi">BMI</button>
-    <button class="tab" data-tab="emi">EMI</button>
-</div>
-
-<!-- NORMAL CALCULATOR -->
-
-<section class="panel active" id="normal">
-
-    <h2>Normal Calculator</h2>
-
-    <input
-        type="text"
-        id="display"
-        class="display"
-        value="0"
-        readonly
-        aria-label="Calculator display"
-    >
-
-    <div class="buttons">
-
-        <button class="calc-btn clear" onclick="clearDisplay()">AC</button>
-        <button class="calc-btn operator" onclick="backspace()">DEL</button>
-        <button class="calc-btn operator" onclick="appendOperator('%')">%</button>
-        <button class="calc-btn operator" onclick="appendOperator('/')">÷</button>
-
-        <button class="calc-btn" onclick="appendNumber('7')">7</button>
-        <button class="calc-btn" onclick="appendNumber('8')">8</button>
-        <button class="calc-btn" onclick="appendNumber('9')">9</button>
-        <button class="calc-btn operator" onclick="appendOperator('*')">×</button>
-
-        <button class="calc-btn" onclick="appendNumber('4')">4</button>
-        <button class="calc-btn" onclick="appendNumber('5')">5</button>
-        <button class="calc-btn" onclick="appendNumber('6')">6</button>
-        <button class="calc-btn operator" onclick="appendOperator('-')">−</button>
-
-        <button class="calc-btn" onclick="appendNumber('1')">1</button>
-        <button class="calc-btn" onclick="appendNumber('2')">2</button>
-        <button class="calc-btn" onclick="appendNumber('3')">3</button>
-        <button class="calc-btn operator" onclick="appendOperator('+')">+</button>
-
-        <button class="calc-btn" onclick="appendNumber('0')">0</button>
-        <button class="calc-btn" onclick="appendDecimal()">.</button>
-        <button class="calc-btn equal" style="grid-column: span 2;"
-                onclick="calculateResult()">=</button>
-
-    </div>
-
-    <p class="error" id="normal-error"></p>
-
-</section>
-
-
-<!-- BMI CALCULATOR -->
-
-<section class="panel" id="bmi">
-
-    <h2>BMI Calculator</h2>
-
-    <form method="POST" action="/calculate-bmi">
-
-        <label for="height_cm">Height (cm)</label>
-        <input
-            type="number"
-            id="height_cm"
-            name="height_cm"
-            min="1"
-            step="any"
-            placeholder="Example: 170"
-            required
-        >
-
-        <label for="weight_kg">Weight (kg)</label>
-        <input
-            type="number"
-            id="weight_kg"
-            name="weight_kg"
-            min="1"
-            step="any"
-            placeholder="Example: 65"
-            required
-        >
-
-        <button class="calculate-btn" type="submit">
-            Calculate BMI
-        </button>
-
-    </form>
-
-    <!--BMI_ERROR-->
-
-    <!--BMI_RESULT-->
-
-</section>
-
-
-<!-- EMI CALCULATOR -->
-
-<section class="panel" id="emi">
-
-    <h2>Loan EMI Calculator</h2>
-
-    <form method="POST" action="/calculate-emi">
-
-        <label for="principal">Loan Amount (₹)</label>
-        <input
-            type="number"
-            id="principal"
-            name="principal"
-            min="1"
-            step="any"
-            placeholder="Example: 500000"
-            required
-        >
-
-        <label for="annual_rate">Annual Interest Rate (%)</label>
-        <input
-            type="number"
-            id="annual_rate"
-            name="annual_rate"
-            min="0"
-            step="any"
-            placeholder="Example: 8.5"
-            required
-        >
-
-        <label for="months">Loan Duration (Months)</label>
-        <input
-            type="number"
-            id="months"
-            name="months"
-            min="1"
-            step="1"
-            placeholder="Example: 60"
-            required
-        >
-
-        <button class="calculate-btn" type="submit">
-            Calculate EMI
-        </button>
-
-    </form>
-
-    <!--EMI_ERROR-->
-
-    <!--EMI_RESULT-->
-
-</section>
-
-<!--SERVER_STATE-->
-
-<footer>
-    Smart Calculator | Built with HTML, CSS, JavaScript and FastAPI
-</footer>
-
-</div>
-<script>      // TAB SWITCHING      const tabs = document.querySelectorAll(".tab");     const panels = document.querySelectorAll(".panel");      function activateTab(tabName) {          tabs.forEach(tab => {             tab.classList.toggle(                 "active",                 tab.dataset.tab === tabName             );         });          panels.forEach(panel => {             panel.classList.toggle(                 "active",                 panel.id === tabName             );         });          localStorage.setItem("calculatorTab", tabName);     }      tabs.forEach(tab => {         tab.addEventListener("click", () => {             activateTab(tab.dataset.tab);         });     });      // Restore last selected tab, unless the server returned BMI/EMI.     const serverActive = document.querySelector("#calculator-card")?.dataset.active;     const savedTab = localStorage.getItem("calculatorTab");      if (serverActive === "bmi" || serverActive === "emi") {         activateTab(serverActive);     } else if (savedTab && ["normal", "bmi", "emi"].includes(savedTab)) {         activateTab(savedTab);     }       // NORMAL CALCULATOR      const display = document.getElementById("display");     let expression = "";      function updateDisplay() {         display.value = expression || "0";     }      function appendNumber(number) {          expression += number;         updateDisplay();      }      function appendOperator(operator) {          if (!expression && operator !== "-") {             return;         }          if (/[+\\-\*/%]$/.test(expression)) {             expression = expression.slice(0, -1);         }          expression += operator;         updateDisplay();      }      function appendDecimal() {          const currentNumber = expression.split(/[+\\-\*/%]/).pop();          if (!currentNumber.includes(".")) {             expression += ".";         }          updateDisplay();      }      function clearDisplay() {          expression = "";         document.getElementById("normal-error").textContent = "";         updateDisplay();      }      function backspace() {          expression = expression.slice(0, -1);         updateDisplay();      }      function calculateResult() {          const error = document.getElementById("normal-error");          error.textContent = "";          if (!expression || !/^[0-9+\\-\*/%.() ]+$/.test(expression)) {             error.textContent = "Please enter a valid calculation.";             return;         }          try {              const result = Function(                 '"use strict"; return (' + expression + ')'             )();              if (!Number.isFinite(result)) {                 throw new Error("Invalid calculation");             }              expression = String(Number(result.toFixed(10)));             updateDisplay();          } catch (e) {              error.textContent = "Invalid calculation. Please try again.";          }      }  </script>
-
-</body> </html>
+    <button class="tab active" data
